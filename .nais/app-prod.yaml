@@ -56,6 +56,8 @@ spec:
           cluster: prod-gcp
         - application: familie-ks-sak
           cluster: prod-gcp
+        - application: familie-ba-infotrygd-replika
+          cluster: prod-gcp
         - application: familie-dokument
           cluster: prod-gcp
         - application: familie-integrasjoner
@@ -66,7 +68,7 @@ spec:
         - host: kafka-schema-registry.nais.adeo.no
         - host: pdl-api.prod-fss-pub.nais.io
         - host: norg2.prod-fss-pub.nais.io
-        - host: familie-ba-infotrygd.prod-fss-pub.nais.io
+        - host: familie-integrasjoner.prod-fss-pub.nais.io
         - host: teamfamilie-unleash-api.nav.cloud.nais.io
   env:
     - name: SPRING_PROFILES_ACTIVE
