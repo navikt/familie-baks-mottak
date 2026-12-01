@@ -12,10 +12,7 @@ JOURNALFOERINGHENDELSE_V1_TOPIC_AIVEN_URL: teamdokumenthandtering.aapen-dok-jour
 
 PDL_URL: https://pdl-api.dev-fss-pub.nais.io
 PDL_SCOPE: api://dev-fss.pdl.pdl-api/.default
-FAMILIE_INTEGRASJONER_API_URL: https://familie-integrasjoner.dev-fss-pub.nais.io/api
-FAMILIE_INTEGRASJONER_SCOPE: api://dev-fss.teamfamilie.familie-integrasjoner/.default
-FAMILIE_INTEGRASJONER_GCP_API_URL: http://familie-integrasjoner/api
-FAMILIE_INTEGRASJONER_GCP_SCOPE: api://dev-gcp.teamfamilie.familie-integrasjoner/.default
+FAMILIE_INTEGRASJONER_SCOPE: api://dev-gcp.teamfamilie.familie-integrasjoner/.default
 
 FAMILIE_BA_INFOTRYGD_API_URL: http://familie-ba-infotrygd-replika
 FAMILIE_BA_INFOTRYGD_SCOPE: api://dev-gcp.teamfamilie.familie-ba-infotrygd-replika/.default

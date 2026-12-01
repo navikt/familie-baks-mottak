@@ -73,7 +73,6 @@ spec:
       external:
         - host: kafka-schema-registry.nais-q.adeo.no
         - host: pdl-api.dev-fss-pub.nais.io
-        - host: familie-integrasjoner.dev-fss-pub.nais.io
         - host: norg2.dev-fss-pub.nais.io
         - host: teamfamilie-unleash-api.nav.cloud.nais.io
   env:
