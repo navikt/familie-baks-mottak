@@ -8,6 +8,8 @@ import no.nav.familie.kontrakter.felles.dokarkiv.v2.ArkiverDokumentRequest
 import no.nav.familie.kontrakter.felles.getDataOrThrow
 import no.nav.familie.kontrakter.felles.journalpost.Journalpost
 import org.slf4j.LoggerFactory
+import org.springframework.beans.factory.annotation.Qualifier
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.http.MediaType
 import org.springframework.stereotype.Component
 import org.springframework.web.client.RestClient
@@ -18,14 +20,14 @@ private val logger = LoggerFactory.getLogger(DokarkivClient::class.java)
 
 @Component
 class DokarkivClient(
-    private val integrasjonerClientProvider: IntegrasjonerClientProvider,
+    @param:Value("\${FAMILIE_INTEGRASJONER_API_URL}") private val integrasjonUri: URI,
+    @param:Qualifier("integrasjonerRestClient") private val restClient: RestClient,
 ) {
     fun oppdaterJournalpostSak(
         jp: Journalpost,
         fagsakId: String,
         tema: Tema,
     ) {
-        val (integrasjonUri, restClient) = integrasjonerClientProvider.hentKlient()
         logger.info("Oppdaterer journalpost ${jp.journalpostId} med fagsaktilknytning $fagsakId ")
         val uri = URI.create("$integrasjonUri/arkiv/v2/${jp.journalpostId}")
         val sak =
@@ -52,7 +54,6 @@ class DokarkivClient(
     }
 
     fun arkiver(arkiverDokumentRequest: ArkiverDokumentRequest): ArkiverDokumentResponse {
-        val (integrasjonUri, restClient) = integrasjonerClientProvider.hentKlient()
         val uri = URI.create("$integrasjonUri/arkiv/v4")
         val response =
             restClient
@@ -66,7 +67,6 @@ class DokarkivClient(
     }
 
     fun ferdigstillJournalpost(journalpostId: String) {
-        val (integrasjonUri, restClient) = integrasjonerClientProvider.hentKlient()
         logger.info("Forsøker å ferdigstille journalpost $journalpostId")
         val uri = URI.create("$integrasjonUri/arkiv/v2/$journalpostId/ferdigstill?journalfoerendeEnhet=9999")
         when (val response = utførRequest(uri, restClient)) {
