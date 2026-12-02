@@ -1,5 +1,8 @@
 package no.nav.familie.baks.mottak.journalføring
 
+import no.nav.familie.baks.mottak.config.featureToggle.FeatureToggle
+import no.nav.familie.baks.mottak.config.featureToggle.FeatureToggle.TILLAT_AUTOMATISK_JOURNALFORING_ENHET_4863_I_PREPROD
+import no.nav.familie.baks.mottak.config.featureToggle.FeatureToggleService
 import no.nav.familie.baks.mottak.integrasjoner.ArbeidsfordelingClient
 import no.nav.familie.baks.mottak.integrasjoner.BaSakClient
 import no.nav.familie.baks.mottak.integrasjoner.BarnetrygdOppgaveMapper
@@ -8,6 +11,7 @@ import no.nav.familie.baks.mottak.integrasjoner.finnesÅpenBehandlingPåFagsak
 import no.nav.familie.kontrakter.felles.BrukerIdType
 import no.nav.familie.kontrakter.felles.Tema
 import no.nav.familie.kontrakter.felles.journalpost.Journalpost
+import org.springframework.core.env.Environment
 import org.springframework.stereotype.Service
 import java.time.LocalDate
 
@@ -19,6 +23,8 @@ class AutomatiskJournalføringBarnetrygdService(
     private val journalpostBrukerService: JournalpostBrukerService,
     private val barnetrygdOppgaveMapper: BarnetrygdOppgaveMapper,
     private val pdlClientService: PdlClientService,
+    private val featureToggleService: FeatureToggleService,
+    private val environment: Environment,
 ) {
     private val tema = Tema.BAR
 
@@ -56,7 +62,13 @@ class AutomatiskJournalføringBarnetrygdService(
         val behandlingstype = barnetrygdOppgaveMapper.hentBehandlingstype(journalpost)
         val enhetId = arbeidsfordelingClient.hentBehandlendeEnhetPåIdent(personIdent, tema, behandlingstype).enhetId
 
-        if (enhetId in enheterSomIkkeSkalHaAutomatiskJournalføring) {
+        if (
+            enhetId in enheterSomIkkeSkalHaAutomatiskJournalføring &&
+            !(
+                environment.matchesProfiles("preprod") &&
+                    featureToggleService.isEnabled(TILLAT_AUTOMATISK_JOURNALFORING_ENHET_4863_I_PREPROD)
+            )
+        ) {
             return false
         }
 

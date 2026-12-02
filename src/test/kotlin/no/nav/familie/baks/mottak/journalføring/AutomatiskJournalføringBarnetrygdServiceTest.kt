@@ -29,6 +29,7 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import org.springframework.mock.env.MockEnvironment
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -48,6 +49,8 @@ class AutomatiskJournalføringBarnetrygdServiceTest {
             journalpostBrukerService = mockedJournalpostBrukerService,
             barnetrygdOppgaveMapper = mockedBarnetrygdOppgaveMapper,
             pdlClientService = mockedPdlClientService,
+            featureToggleService = mockk(),
+            environment = MockEnvironment().apply { setActiveProfiles("dev") },
         )
 
     @BeforeEach
