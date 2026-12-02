@@ -5,4 +5,7 @@ enum class FeatureToggle(
 ) {
     // Release
     BRUK_AUTOMATISK_BEHANDLING_ÅRSAK("familie-baks-mottak.bruk-automatisk-behandling-aarsak"),
+    TILLAT_AUTOMATISK_JOURNALFORING_ENHET_4863_I_PREPROD(
+        "familie-baks-mottak.tillat-automatisk-journalforing-enhet-4863-i-preprod",
+    ),
 }
