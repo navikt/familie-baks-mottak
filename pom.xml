@@ -188,7 +188,7 @@
         <dependency>
             <groupId>no.nav.familie</groupId>
             <artifactId>baks-dokgen</artifactId>
-            <version>1.0_20261116202958_d16d1ee</version>
+            <version>1.0_20261202085755_0bcaa5b</version>
         </dependency>
         <!-- Kafka -->
         <dependency>
