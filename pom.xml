@@ -24,8 +24,8 @@
         <mockk.version>1.14.12</mockk.version>
         <confluent.version>8.4.1</confluent.version>
         <prosessering.version>2.20261102130928_50eba5f</prosessering.version>
-        <felles.version>4.20261026180911_c3ff6d9</felles.version>
-        <kontrakter.version>4.0_20261118131100_72bb819</kontrakter.version>
+        <felles.version>4.20261204101615_9511bdb</felles.version>
+        <kontrakter.version>4.0_20261206141713_20ad168</kontrakter.version>
         <mock-oauth2-server.version>7.0.0</mock-oauth2-server.version>
 
         <main-class>no.nav.familie.baks.mottak.LauncherKt</main-class>
@@ -229,7 +229,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <version>42.7.14</version>
+            <version>42.7.15</version>
         </dependency>
         <dependency>
             <groupId>com.papertrailapp</groupId>
