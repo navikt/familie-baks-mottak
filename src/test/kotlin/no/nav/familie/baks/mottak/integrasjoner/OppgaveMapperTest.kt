@@ -26,9 +26,9 @@ import kotlin.test.assertNull
 @SpringBootTest(classes = [DevLauncher::class])
 @ActiveProfiles("dev", "mock-pdl")
 class OppgaveMapperTest(
-    @Autowired
+    @param:Autowired
     private val journalpostClient: JournalpostClient,
-    @Autowired
+    @param:Autowired
     private val mockPdlClientService: PdlClientService,
 ) {
     private val mockEnhetsnummerService: EnhetsnummerService = mockk()

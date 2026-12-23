@@ -29,15 +29,15 @@ import kotlin.test.assertTrue
 @SpringBootTest(classes = [DevLauncherPostgres::class])
 @MockKExtension.KeepMocks
 class JournalføringServiceTest(
-    @Autowired
+    @param:Autowired
     val journalføringService: JournalføringService,
-    @Autowired
+    @param:Autowired
     val barnetrygdSøknadService: BarnetrygdSøknadService,
-    @Autowired
+    @param:Autowired
     val kontantstøtteSøknadService: KontantstøtteSøknadService,
-    @Autowired
+    @param:Autowired
     val søknadVedleggRepository: SøknadVedleggRepository,
-    @Autowired
+    @param:Autowired
     val kontantstøtteVedleggRepository: KontantstøtteVedleggRepository,
 ) {
     val søknad = SøknadTestData.barnetrygdSøknad()

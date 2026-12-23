@@ -25,9 +25,9 @@ import java.util.UUID
 @Tag("integration")
 @SpringBootTest(classes = [DevLauncherPostgres::class])
 class SøknadStatusServiceIntegrationTest(
-    @Autowired
+    @param:Autowired
     val søknadStatusService: SøknadStatusService,
-    @Autowired
+    @param:Autowired
     val taskService: TaskService,
 ) {
     @Test
