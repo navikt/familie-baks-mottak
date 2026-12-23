@@ -9,9 +9,6 @@ import no.nav.familie.baks.mottak.søknad.kontantstøtte.domene.KontantstøtteVe
 import no.nav.familie.baks.mottak.søknad.kontantstøtte.domene.tilDBKontantstøtteSøknad
 import no.nav.familie.baks.mottak.søknad.kontantstøtte.domene.tilDBKontantstøtteVedlegg
 import no.nav.familie.baks.mottak.task.JournalførKontantstøtteSøknadTask
-import no.nav.familie.kontrakter.ks.søknad.StøttetVersjonertKontantstøtteSøknad
-import no.nav.familie.kontrakter.ks.søknad.VersjonertKontantstøtteSøknadV4
-import no.nav.familie.kontrakter.ks.søknad.VersjonertKontantstøtteSøknadV5
 import no.nav.familie.kontrakter.ks.søknad.VersjonertKontantstøtteSøknadV6
 import no.nav.familie.kontrakter.ks.søknad.v1.Søknaddokumentasjon
 import no.nav.familie.prosessering.domene.Task
@@ -29,30 +26,9 @@ class KontantstøtteSøknadService(
 ) {
     @Transactional
     @Throws(FødselsnummerErNullException::class)
-    fun mottaKontantstøtteSøknad(versjonertKontantstøtteSøknad: StøttetVersjonertKontantstøtteSøknad): DBKontantstøtteSøknad {
-        val (dbKontantstøtteSøknad, dokumentasjon) =
-            when (versjonertKontantstøtteSøknad) {
-                is VersjonertKontantstøtteSøknadV4 -> {
-                    Pair(
-                        versjonertKontantstøtteSøknad.kontantstøtteSøknad.tilDBKontantstøtteSøknad(),
-                        versjonertKontantstøtteSøknad.kontantstøtteSøknad.dokumentasjon,
-                    )
-                }
-
-                is VersjonertKontantstøtteSøknadV5 -> {
-                    Pair(
-                        versjonertKontantstøtteSøknad.kontantstøtteSøknad.tilDBKontantstøtteSøknad(),
-                        versjonertKontantstøtteSøknad.kontantstøtteSøknad.dokumentasjon,
-                    )
-                }
-
-                is VersjonertKontantstøtteSøknadV6 -> {
-                    Pair(
-                        versjonertKontantstøtteSøknad.kontantstøtteSøknad.tilDBKontantstøtteSøknad(),
-                        versjonertKontantstøtteSøknad.kontantstøtteSøknad.dokumentasjon,
-                    )
-                }
-            }
+    fun mottaKontantstøtteSøknad(versjonertKontantstøtteSøknad: VersjonertKontantstøtteSøknadV6): DBKontantstøtteSøknad {
+        val dbKontantstøtteSøknad = versjonertKontantstøtteSøknad.kontantstøtteSøknad.tilDBKontantstøtteSøknad()
+        val dokumentasjon = versjonertKontantstøtteSøknad.kontantstøtteSøknad.dokumentasjon
 
         lagreDBKontantstøtteSøknad(dbKontantstøtteSøknad)
 

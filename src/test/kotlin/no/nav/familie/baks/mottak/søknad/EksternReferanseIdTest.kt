@@ -21,9 +21,9 @@ import kotlin.test.assertNull
 @Tag("integration")
 @SpringBootTest(classes = [DevLauncherPostgres::class])
 class EksternReferanseIdTest(
-    @Autowired
+    @param:Autowired
     val barnetrygdSøknadService: BarnetrygdSøknadService,
-    @Autowired
+    @param:Autowired
     val journalførSøknadTask: JournalførSøknadTask,
 ) {
     val søknad = SøknadTestData.barnetrygdSøknad()

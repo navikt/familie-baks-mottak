@@ -219,34 +219,6 @@ class SecurityIntegrationTest {
         }
 
         @Test
-        fun `skal avvise Azure AD-token på kontantstøtte-søknad v4`() {
-            val token = JwtTokenTestUtil.lagAzureAdToken(mockOAuth2Server)
-
-            restTestClient
-                .post()
-                .uri("/api/kontantstotte/soknad/v4")
-                .header("Authorization", "Bearer $token")
-                .contentType(MediaType.APPLICATION_JSON)
-                .exchange()
-                .expectStatus()
-                .isUnauthorized
-        }
-
-        @Test
-        fun `skal avvise Azure AD-token på kontantstøtte-søknad v5`() {
-            val token = JwtTokenTestUtil.lagAzureAdToken(mockOAuth2Server)
-
-            restTestClient
-                .post()
-                .uri("/api/kontantstotte/soknad/v5")
-                .header("Authorization", "Bearer $token")
-                .contentType(MediaType.APPLICATION_JSON)
-                .exchange()
-                .expectStatus()
-                .isUnauthorized
-        }
-
-        @Test
         fun `skal avvise Azure AD-token på kontantstøtte-søknad v6`() {
             val token = JwtTokenTestUtil.lagAzureAdToken(mockOAuth2Server)
 

@@ -21,7 +21,7 @@ import kotlin.test.assertEquals
 @Tag("integration")
 @SpringBootTest(classes = [DevLauncherPostgres::class])
 class SøknadTest(
-    @Autowired val barnetrygdSøknadService: BarnetrygdSøknadService,
+    @param:Autowired val barnetrygdSøknadService: BarnetrygdSøknadService,
 ) {
     val barnetrygdSøknad = SøknadTestData.barnetrygdSøknad()
 

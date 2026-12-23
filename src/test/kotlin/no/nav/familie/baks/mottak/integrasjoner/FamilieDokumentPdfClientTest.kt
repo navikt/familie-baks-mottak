@@ -6,6 +6,7 @@ import io.mockk.slot
 import no.nav.familie.kontrakter.felles.jsonMapper
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
+import tools.jackson.module.kotlin.readValue
 import java.io.File
 
 class FamilieDokumentPdfClientTest {
@@ -29,7 +30,7 @@ class FamilieDokumentPdfClientTest {
             File("./src/test/kotlin/no/nav/familie/baks/mottak/søknad/testdata/dokgen/testdata_input.json")
                 .readText()
                 .let {
-                    jsonMapper.readValue(it, Map::class.java) as Map<String, Any>
+                    jsonMapper.readValue<Map<String, Any>>(it)
                 }
 
         val forventetResultat =

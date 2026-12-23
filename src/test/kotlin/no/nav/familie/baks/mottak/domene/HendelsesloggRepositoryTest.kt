@@ -15,8 +15,8 @@ import java.time.LocalDateTime
 @Tag("integration")
 @SpringBootTest(classes = [DevLauncherPostgres::class])
 class HendelsesloggRepositoryTest(
-    @Autowired private val hendelsesloggRepository: HendelsesloggRepository,
-    @Autowired private val entityManager: EntityManager,
+    @param:Autowired private val hendelsesloggRepository: HendelsesloggRepository,
+    @param:Autowired private val entityManager: EntityManager,
 ) {
     @Test
     @Transactional
