@@ -313,7 +313,7 @@ data class Fødsel(
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class Fødested(
-    @param:JsonProperty(value = "foedeland") val fødeland: String,
+    @param:JsonProperty(value = "foedeland") val fødeland: String?,
 )
 
 fun Fødested.erUtenforNorge(): Boolean =

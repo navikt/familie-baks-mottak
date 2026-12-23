@@ -96,6 +96,40 @@ class MottaFødselshendelseTaskTest : AbstractWiremockTest() {
     }
 
     @Test
+    fun `Skal behandle barn uten registrert fødeland som født i Norge`() {
+        MDC.put(MDCConstants.MDC_CALL_ID, UUID.randomUUID().toString())
+        val fnrBarn = LocalDate.now().format(DateTimeFormatter.ofPattern("ddMMyy")) + "14441"
+
+        mockResponseForPdlQuery(
+            pdlRequestBody = gyldigRequest("hentperson-med-relasjoner.graphql", fnrBarn),
+            mockResponse =
+                PdlHentPersonResponse(
+                    data = PdlPerson(lagTestPdlPerson()),
+                    errors = emptyList(),
+                    extensions = null,
+                ),
+        )
+        mockResponseForPdlQuery(
+            pdlRequestBody = gyldigRequest("hentperson-fødested.graphql", fnrBarn),
+            mockResponse =
+                PdlHentPersonResponse(
+                    data = PdlPerson(PdlPersonData(fødested = listOf(Fødested(fødeland = null)))),
+                    errors = emptyList(),
+                    extensions = null,
+                ),
+        )
+
+        mottaFødselshendelseTask.doTask(Task(type = MottaFødselshendelseTask.TASK_STEP_TYPE, payload = fnrBarn))
+
+        val taskerMedCallId =
+            taskService
+                .finnTasksMedStatus(listOf(Status.UBEHANDLET), null, Pageable.unpaged())
+                .filter { it.callId == MDC.get(MDCConstants.MDC_CALL_ID) }
+
+        assertThat(taskerMedCallId).hasSize(1).extracting("type").containsOnly(SendTilBaSakTask.TASK_STEP_TYPE)
+    }
+
+    @Test
     fun `Skal opprette SendTilSak task med NyBehandling som payload hvis barnet har gyldig fnr, har mor, barn har addresseGradering og bostedsadresse null`() {
         MDC.put(MDCConstants.MDC_CALL_ID, UUID.randomUUID().toString())
         val fnrBarn = LocalDate.now().format(DateTimeFormatter.ofPattern("ddMMyy")) + "12345"
