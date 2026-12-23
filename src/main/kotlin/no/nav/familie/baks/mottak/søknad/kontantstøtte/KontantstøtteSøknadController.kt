@@ -3,9 +3,6 @@ package no.nav.familie.baks.mottak.søknad.kontantstøtte
 import no.nav.familie.baks.mottak.søknad.Kvittering
 import no.nav.familie.baks.mottak.søknad.kontantstøtte.domene.FødselsnummerErNullException
 import no.nav.familie.kontrakter.felles.Ressurs
-import no.nav.familie.kontrakter.ks.søknad.StøttetVersjonertKontantstøtteSøknad
-import no.nav.familie.kontrakter.ks.søknad.VersjonertKontantstøtteSøknadV4
-import no.nav.familie.kontrakter.ks.søknad.VersjonertKontantstøtteSøknadV5
 import no.nav.familie.kontrakter.ks.søknad.VersjonertKontantstøtteSøknadV6
 import org.springframework.http.MediaType.APPLICATION_JSON_VALUE
 import org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE
@@ -15,8 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestPart
 import org.springframework.web.bind.annotation.RestController
-import no.nav.familie.kontrakter.ks.søknad.v4.KontantstøtteSøknad as KontantstøtteSøknadKontraktV4
-import no.nav.familie.kontrakter.ks.søknad.v5.KontantstøtteSøknad as KontantstøtteSøknadKontraktV5
 import no.nav.familie.kontrakter.ks.søknad.v6.KontantstøtteSøknad as KontantstøtteSøknadKontraktV6
 
 @RestController
@@ -25,22 +20,12 @@ class KontantstøtteSøknadController(
     private val kontantstøtteSøknadService: KontantstøtteSøknadService,
     private val kontantstøtteSøknadMetrikkService: KontantstøtteSøknadMetrikkService,
 ) {
-    @PostMapping(value = ["/soknad/v4"], consumes = [MULTIPART_FORM_DATA_VALUE])
-    fun taImotSøknad(
-        @RequestPart("søknad") søknad: KontantstøtteSøknadKontraktV4,
-    ): ResponseEntity<Ressurs<Kvittering>> = mottaVersjonertSøknadOgSendMetrikker(versjonertKontantstøtteSøknad = VersjonertKontantstøtteSøknadV4(kontantstøtteSøknad = søknad))
-
-    @PostMapping(value = ["/soknad/v5"], consumes = [MULTIPART_FORM_DATA_VALUE])
-    fun taImotSøknad(
-        @RequestPart("søknad") søknad: KontantstøtteSøknadKontraktV5,
-    ): ResponseEntity<Ressurs<Kvittering>> = mottaVersjonertSøknadOgSendMetrikker(versjonertKontantstøtteSøknad = VersjonertKontantstøtteSøknadV5(kontantstøtteSøknad = søknad))
-
     @PostMapping(value = ["/soknad/v6"], consumes = [MULTIPART_FORM_DATA_VALUE])
     fun taImotSøknad(
         @RequestPart("søknad") søknad: KontantstøtteSøknadKontraktV6,
     ): ResponseEntity<Ressurs<Kvittering>> = mottaVersjonertSøknadOgSendMetrikker(versjonertKontantstøtteSøknad = VersjonertKontantstøtteSøknadV6(kontantstøtteSøknad = søknad))
 
-    fun mottaVersjonertSøknadOgSendMetrikker(versjonertKontantstøtteSøknad: StøttetVersjonertKontantstøtteSøknad): ResponseEntity<Ressurs<Kvittering>> =
+    fun mottaVersjonertSøknadOgSendMetrikker(versjonertKontantstøtteSøknad: VersjonertKontantstøtteSøknadV6): ResponseEntity<Ressurs<Kvittering>> =
         try {
             val dbKontantstøtteSøknad =
                 kontantstøtteSøknadService.mottaKontantstøtteSøknad(versjonertKontantstøtteSøknad)

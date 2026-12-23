@@ -12,8 +12,6 @@ import no.nav.familie.kontrakter.felles.jsonMapper
 import no.nav.familie.kontrakter.ks.søknad.StøttetVersjonertKontantstøtteSøknad
 import no.nav.familie.kontrakter.ks.søknad.v1.Søknadsvedlegg
 import java.time.LocalDateTime
-import no.nav.familie.kontrakter.ks.søknad.v4.KontantstøtteSøknad as KontantstøtteSøknadV4
-import no.nav.familie.kontrakter.ks.søknad.v5.KontantstøtteSøknad as KontantstøtteSøknadV5
 import no.nav.familie.kontrakter.ks.søknad.v6.KontantstøtteSøknad as KontantstøtteSøknadV6
 
 @Entity(name = "kontantstotte_soknad")
@@ -46,32 +44,6 @@ data class DBKontantstotteVedlegg(
     override val søknadId: Long,
     override val data: ByteArray,
 ) : Vedlegg
-
-fun KontantstøtteSøknadV4.tilDBKontantstøtteSøknad(): DBKontantstøtteSøknad {
-    try {
-        return DBKontantstøtteSøknad(
-            søknadJson = jsonMapper.writeValueAsString(this),
-            fnr =
-                this.søker.ident.verdi
-                    .getValue("nb"),
-        )
-    } catch (e: KotlinNullPointerException) {
-        throw FødselsnummerErNullException()
-    }
-}
-
-fun KontantstøtteSøknadV5.tilDBKontantstøtteSøknad(): DBKontantstøtteSøknad {
-    try {
-        return DBKontantstøtteSøknad(
-            søknadJson = jsonMapper.writeValueAsString(this),
-            fnr =
-                this.søker.ident.verdi
-                    .getValue("nb"),
-        )
-    } catch (e: KotlinNullPointerException) {
-        throw FødselsnummerErNullException()
-    }
-}
 
 fun KontantstøtteSøknadV6.tilDBKontantstøtteSøknad(): DBKontantstøtteSøknad {
     try {
