@@ -161,10 +161,6 @@ class VurderLivshendelseService(
                     }
                 }
             }
-
-            else -> {
-                log.debug("Behandlinger enda ikke livshendelse av type ${payload.type}")
-            }
         }
     }
 

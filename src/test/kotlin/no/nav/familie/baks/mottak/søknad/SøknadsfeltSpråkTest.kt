@@ -49,11 +49,11 @@ class SøknadsfeltSpråkTest(
 
         var barnetrygdSøknadMap = søknadSpråkvelgerService.konverterBarnetrygdSøknadTilMapForSpråk(VersjonertBarnetrygdSøknadV9(barnetrygdSøknad = barnetrygdSøknad), "en")
         var barnetrygdSøknadJsonNode: JsonNode = jsonMapper.valueToTree(barnetrygdSøknadMap)
-        assertEquals("TestAnswer", barnetrygdSøknadJsonNode["spørsmål"]["testSpørsmål"]["verdi"].textValue())
+        assertEquals("TestAnswer", barnetrygdSøknadJsonNode["spørsmål"]["testSpørsmål"]["verdi"].stringValue())
 
         barnetrygdSøknadMap = søknadSpråkvelgerService.konverterBarnetrygdSøknadTilMapForSpråk(VersjonertBarnetrygdSøknadV9(barnetrygdSøknad = barnetrygdSøknad), "nb")
         barnetrygdSøknadJsonNode = jsonMapper.valueToTree(barnetrygdSøknadMap)
-        assertEquals("TestSvar", barnetrygdSøknadJsonNode["spørsmål"]["testSpørsmål"]["verdi"].textValue())
+        assertEquals("TestSvar", barnetrygdSøknadJsonNode["spørsmål"]["testSpørsmål"]["verdi"].stringValue())
     }
 
     @Test
@@ -132,7 +132,7 @@ class SøknadsfeltSpråkTest(
 
         val barnetrygdSøknadMap = søknadSpråkvelgerService.konverterBarnetrygdSøknadTilMapForSpråk(VersjonertBarnetrygdSøknadV9(barnetrygdSøknad = barnetrygdSøknad), "nb")
         val barnetrygdSøknadJsonNode: JsonNode = jsonMapper.valueToTree(barnetrygdSøknadMap)
-        assertEquals("TestNøstetVerdi", barnetrygdSøknadJsonNode["spørsmål"]["testSpørsmål"]["verdi"]["verdi"].textValue())
+        assertEquals("TestNøstetVerdi", barnetrygdSøknadJsonNode["spørsmål"]["testSpørsmål"]["verdi"]["verdi"].stringValue())
     }
 
     @Test
@@ -150,6 +150,6 @@ class SøknadsfeltSpråkTest(
 
         val barnetrygdSøknadMap = søknadSpråkvelgerService.konverterBarnetrygdSøknadTilMapForSpråk(VersjonertBarnetrygdSøknadV9(barnetrygdSøknad = barnetrygdSøknad), "nb")
         val barnetrygdSøknadJsonNode: JsonNode = jsonMapper.valueToTree(barnetrygdSøknadMap)
-        assertEquals("TestTekst", barnetrygdSøknadJsonNode["teksterUtenomSpørsmål"]["test.tekst"].textValue())
+        assertEquals("TestTekst", barnetrygdSøknadJsonNode["teksterUtenomSpørsmål"]["test.tekst"].stringValue())
     }
 }
